@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+        name="theme-color"
+        content="#0b1220"
+    />
+
+    <title>
+        BTC Institutional Dashboard
+    </title>
+
+    <!-- ===================================================== -->
+    <!-- CSS -->
+    <!-- ===================================================== -->
+
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/logs.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- ===================================================== -->
+    <!-- FONTS -->
+    <!-- ===================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ===================================================== -->
+    <!-- SOCKET.IO -->
+    <!-- ===================================================== -->
+
+    <script
+        src="https://cdn.socket.io/4.7.2/socket.io.min.js"
+        defer
+    ></script>
+
+    <!-- ===================================================== -->
+    <!-- CHART.JS -->
+    <!-- ===================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+        defer
+    ></script>
+
+    <!-- ===================================================== -->
+    <!-- APP -->
+    <!-- ===================================================== -->
+
+    <script 
+        src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"
+    ></script>
+
+    <script
+        type="module"
+        src="js/app.js"
+        defer
+    ></script>
+
+</head>
+
+<body data-theme="dark">
+
+<!-- ========================================================= -->
+<!-- GLOBAL CONNECTION OVERLAY -->
+<!-- ========================================================= -->
+
+<div
+    id="connection-overlay"
+    class="connection-overlay hidden"
+>
+
+    <div class="connection-box">
+
+        <div class="connection-spinner"></div>
+
+        <div class="connection-title">
+            Reconnecting to Market Feed
+        </div>
+
+        <div class="connection-subtitle">
+            Awaiting live execution data...
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- APP -->
+<!-- ========================================================= -->
+
+<div class="app-shell">
+
+    <!-- ===================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            ₿
+        </div>
+
+    </aside>
+
+    <!-- ===================================================== -->
+    <!-- MAIN -->
+    <!-- ===================================================== -->
+
+    <main class="main-content">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <header
+            id="header-container"
+            class="topbar"
+
+        ></header>
+
+        <!-- ================================================= -->
+        <!-- ALERT BAR -->
+        <!-- ================================================= -->
+
+        <section
+            id="alert-bar"
+            class="alert-bar"
+        ></section>
+
+        <!-- ================================================= -->
+        <!-- DASHBOARD GRID -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-grid">
+
+            <!-- LEFT COLUMN -->
+            <div class="left-column">
+
+                <section class="grid-primary">
+
+                    <article
+                        id="price-card"
+                        class="dashboard-card hero-card"
+                    ></article>
+
+                    <article
+                        id="equity-card"
+                        class="dashboard-card hero-card"
+                    ></article>
+
+                </section>
+
+                <section class="grid-execution">
+
+                    <article
+                        id="trade-card"
+                        class="dashboard-card execution-card"
+                    ></article>
+
+                    <article
+                        id="risk-card"
+                        class="dashboard-card execution-card"
+                    ></article>
+
+                    <article
+                        id="performance-card"
+                        class="dashboard-card execution-card"
+                    ></article>
+
+                    <article
+                        id="cooldown-card"
+                        class="dashboard-card execution-card"
+                    ></article>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="right-column">
+
+                <section class="grid-secondary">
+
+                    <article
+                        id="exposure-card"
+                        class="dashboard-card compact-card"
+                    ></article>
+
+                    <article
+                        id="strategy-card"
+                        class="dashboard-card compact-card"
+                    ></article>
+
+                </section>
+
+                <section class="grid-intelligence">
+
+                    <article
+                        id="decision-card"
+                        class="dashboard-card intelligence-card"
+                    ></article>
+
+                    <article
+                        id="logs-card"
+                        class="dashboard-card intelligence-card"
+                    ></article>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- TEMPLATES -->
+<!-- ========================================================= -->
+
+<template id="loading-template">
+
+    <div class="loading-state">
+
+        <div class="skeleton skeleton-title"></div>
+
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line short"></div>
+
+    </div>
+
+</template>
+
+<!-- ========================================================= -->
+<!-- GLOBAL STATUS -->
+<!-- ========================================================= -->
+
+<footer class="status-footer">
+
+    <div class="footer-item">
+
+        <span class="footer-label">
+            Feed Latency
+        </span>
+
+        <span
+            id="latency-ms"
+            class="footer-value"
+        >
+            --
+        </span>
+
+    </div>
+
+    <div class="footer-item">
+
+        <span class="footer-label">
+            Snapshot Age
+        </span>
+
+        <span
+            id="snapshot-age"
+            class="footer-value"
+        >
+            --
+        </span>
+
+    </div>
+
+    <div class="footer-item">
+
+        <span class="footer-label">
+            Environment
+        </span>
+
+        <span class="footer-value green">
+            LIVE
+        </span>
+
+    </div>
+
+    <div class="footer-item">
+
+        <span class="footer-label">
+            Theme
+        </span>
+
+        <button
+            id="theme-toggle"
+            class="theme-toggle"
+        >
+            DARK
+        </button>
+
+    </div>
+
+</footer>
+
+<!-- ========================================================= -->
+<!-- OPTIONAL BOOTSTRAP SCRIPT -->
+<!-- ========================================================= -->
+
+<script>
+
+    // =====================================================
+    // THEME PERSISTENCE
+    // =====================================================
+
+    const savedTheme =
+        localStorage.getItem(
+            'dashboard-theme'
+        );
+
+    if (savedTheme) {
+
+        document.body.setAttribute(
+            'data-theme',
+            savedTheme
+        );
+    }
+
+    // =====================================================
+    // THEME TOGGLE
+    // =====================================================
+
+    window.addEventListener(
+        'DOMContentLoaded',
+        () => {
+
+            const toggle =
+                document.getElementById(
+                    'theme-toggle'
+                );
+
+            if (!toggle) {
+                return;
+            }
+
+            toggle.addEventListener(
+                'click',
+                () => {
+
+                    const current =
+                        document.body.getAttribute(
+                            'data-theme'
+                        );
+
+                    const next =
+                        current === 'dark'
+                            ? 'light'
+                            : 'dark';
+
+                    document.body.setAttribute(
+                        'data-theme',
+                        next
+                    );
+
+                    localStorage.setItem(
+                        'dashboard-theme',
+                        next
+                    );
+
+                    toggle.textContent =
+                        next.toUpperCase();
+                }
+            );
+        }
+    );
+
+</script>
+
+</body>
+</html>

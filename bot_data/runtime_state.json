@@ -1,0 +1,84 @@
+{
+  "system": {
+    "start_time": 1780863131.2038968,
+    "pid": 1904,
+    "last_heartbeat": 1780863131.2038968,
+    "ws_connected": false,
+    "exchange_connected": false,
+    "latency": 0
+  },
+  "market": {
+    "symbol": "BTCUSDT",
+    "price": 0.0,
+    "spread": 0.0,
+    "volume": 0.0,
+    "volatility": 0.0,
+    "session": "UNKNOWN",
+    "candles": [],
+    "last_price_ts": 0
+  },
+  "account": {
+    "balance": 0.0,
+    "equity": 0.0,
+    "initial_balance": 0.0,
+    "available_margin": 0.0,
+    "used_margin": 0.0,
+    "unrealized_pnl": 0.0,
+    "realized_pnl": 0.0
+  },
+  "strategy": {
+    "regime": "UNKNOWN",
+    "signal": null,
+    "signal_side": null,
+    "signal_tier": null,
+    "adx": 0.0,
+    "volatility": 0.0,
+    "sweep": false,
+    "displacement": false,
+    "chop": false,
+    "volatility_ok": false
+  },
+  "execution": {
+    "r": 0.0,
+    "contracts": 0,
+    "pyramids": 0,
+    "cooldown": false,
+    "break_even": false,
+    "trailing": false
+  },
+  "open_trade": {
+    "active": false,
+    "trade_id": null,
+    "side": null,
+    "entry": 0.0,
+    "sl": 0.0,
+    "tp": 0.0,
+    "unrealized": 0.0,
+    "r_multiple": 0.0
+  },
+  "risk": {
+    "drawdown": 0.0,
+    "loss_streak": 0,
+    "enabled": true,
+    "open_exposure": 0.0,
+    "max_exposure": 1.0
+  },
+  "performance": {
+    "winrate": 0.0,
+    "profit_factor": 0.0,
+    "expectancy": 0.0,
+    "daily_pnl": 0.0,
+    "weekly_pnl": 0.0,
+    "monthly_pnl": 0.0
+  },
+  "telemetry": {
+    "logs": [],
+    "decisions": [],
+    "commentary": [],
+    "warnings": []
+  },
+  "equity_curve": [],
+  "feed_stale": true,
+  "last_heartbeat": 1780863388.4698462,
+  "_version": 301
+}

@@ -1,0 +1,338 @@
+/* =========================================================
+   GLOBAL ANIMATIONS
+========================================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.03);
+        opacity: 0.85;
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 rgba(34, 197, 94, 0),
+            0 0 18px rgba(34, 197, 94, 0.08);
+    }
+
+    50% {
+        box-shadow:
+            0 0 12px rgba(34, 197, 94, 0.4),
+            0 0 28px rgba(34, 197, 94, 0.2);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -500px 0;
+    }
+
+    100% {
+        background-position: 500px 0;
+    }
+}
+
+@keyframes rotate360 {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    50%,
+    100% {
+        opacity: 1;
+    }
+
+    25%,
+    75% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes priceUp {
+    0% {
+        transform: translateY(0);
+        color: inherit;
+    }
+
+    30% {
+        transform: translateY(-3px);
+        color: var(--green);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes priceDown {
+    0% {
+        transform: translateY(0);
+        color: inherit;
+    }
+
+    30% {
+        transform: translateY(3px);
+        color: var(--red);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes borderFlow {
+    0% {
+        border-color: rgba(59, 130, 246, 0.15);
+    }
+
+    50% {
+        border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    100% {
+        border-color: rgba(59, 130, 246, 0.15);
+    }
+}
+
+/* =========================================================
+   ANIMATION HELPERS
+========================================================= */
+
+.fade-in {
+    animation: fadeIn 0.35s ease forwards;
+}
+
+.fade-out {
+    animation: fadeOut 0.25s ease forwards;
+}
+
+.slide-up {
+    animation: slideUp 0.35s ease forwards;
+}
+
+.slide-down {
+    animation: slideDown 0.35s ease forwards;
+}
+
+.scale-in {
+    animation: scaleIn 0.25s ease forwards;
+}
+
+.pulse {
+    animation: pulse 1.8s infinite ease-in-out;
+}
+
+.glow-pulse {
+    animation: glowPulse 2s infinite ease-in-out;
+}
+
+.spin {
+    animation: rotate360 1s linear infinite;
+}
+
+.blink {
+    animation: blink 1s infinite;
+}
+
+.price-up {
+    animation: priceUp 0.35s ease;
+}
+
+.price-down {
+    animation: priceDown 0.35s ease;
+}
+
+.border-flow {
+    animation: borderFlow 2.5s infinite ease-in-out;
+}
+
+/* =========================================================
+   LIVE ENGINE STATES
+========================================================= */
+
+.engine-live {
+    animation:
+        glowPulse 2s infinite ease-in-out,
+        pulse 4s infinite ease-in-out;
+}
+
+.engine-warning {
+    animation: blink 1.2s infinite;
+}
+
+.engine-dead {
+    opacity: 0.5;
+    filter: grayscale(0.4);
+}
+
+/* =========================================================
+   CARD TRANSITIONS
+========================================================= */
+
+.card,
+.kpi-card,
+.chart-card,
+.log-item {
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.card-enter {
+    animation: slideUp 0.35s ease forwards;
+}
+
+.card-update {
+    animation: pulse 0.45s ease;
+}
+
+/* =========================================================
+   SHIMMER LOADING
+========================================================= */
+
+.loading-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0) 0%,
+            rgba(255,255,255,0.08) 50%,
+            rgba(255,255,255,0) 100%
+        );
+
+    background-size: 500px 100%;
+    animation: shimmer 1.6s infinite linear;
+}
+
+/* =========================================================
+   LOG STREAM EFFECTS
+========================================================= */
+
+.log-win {
+    animation: fadeIn 0.25s ease;
+}
+
+.log-loss {
+    animation: fadeIn 0.25s ease;
+}
+
+.log-warning {
+    animation: pulse 1.4s ease;
+}
+
+/* =========================================================
+   BUTTON EFFECTS
+========================================================= */
+
+.btn,
+button {
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn:hover,
+button:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active,
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================================
+   CHART FADE
+========================================================= */
+
+.chart-fade {
+    animation: fadeIn 0.5s ease;
+}

@@ -1,0 +1,283 @@
+[
+  {
+    "timestamp": 1715520000,
+    "snapshot": {
+      "pid": 8412,
+      "uptime": 421,
+      "last_heartbeat": 1715520000,
+      "trading_enabled": true,
+      "disable_reason": null,
+
+      "price": {
+        "symbol": "BTCUSDT",
+        "price": 68442.12
+      },
+
+      "balance": 1000.00,
+      "equity": 1018.42,
+      "initial_balance": 1000.00,
+
+      "open_exposure": 0.28,
+      "max_exposure": 1.0,
+
+      "regime": "TREND",
+
+      "strategy_flags": {
+        "sweep": true,
+        "displacement": true,
+        "chop": false,
+        "volatility_ok": true
+      },
+
+      "last_signal": {
+        "side": "buy",
+        "tier": "A+",
+        "adx": 31.4,
+        "volatility": 0.78,
+        "regime": "TREND"
+      },
+
+      "risk": {
+        "enabled": true,
+        "drawdown": 0.012,
+        "loss_streak": 1
+      },
+
+      "execution": {
+        "r": 1.82,
+        "contracts": 2,
+        "pyramids": 1
+      },
+
+      "cooldown_remaining": 0,
+
+      "performance": {
+        "A+": {
+          "trades": 12,
+          "wins": 9,
+          "pnl": 214.42
+        },
+
+        "A": {
+          "trades": 18,
+          "wins": 11,
+          "pnl": 122.10
+        },
+
+        "B": {
+          "trades": 9,
+          "wins": 4,
+          "pnl": -24.91
+        }
+      },
+
+      "open_trade": {
+        "active": true,
+
+        "details": {
+          "trade_id": "TRD_1042",
+          "side": "buy",
+          "entry": 68210.40,
+          "sl": 67990.00,
+          "tp": 68850.00,
+          "unrealized": 18.42,
+          "r": 1.82
+        }
+      }
+    },
+
+    "commentary": [
+      {
+        "type": "info",
+        "msg": "🧠 Market structure aligned with bullish continuation."
+      },
+
+      {
+        "type": "info",
+        "msg": "🟢 Breakout confirmed above liquidity sweep."
+      },
+
+      {
+        "type": "info",
+        "msg": "🧠 Position protected with trailing logic."
+      }
+    ],
+
+    "decisions": [
+      {
+        "timeframe": "5m",
+
+        "nodes": [
+          {
+            "label": "Regime",
+            "value": "TREND"
+          },
+
+          {
+            "label": "ADX",
+            "value": 31.4
+          },
+
+          {
+            "label": "Sweep",
+            "value": "YES"
+          },
+
+          {
+            "label": "Displacement",
+            "value": "YES"
+          },
+
+          {
+            "label": "Readiness",
+            "value": "HIGH"
+          }
+        ],
+
+        "result": "BUY EXECUTION CONFIRMED"
+      }
+    ],
+
+    "equity": [
+      { "time": "09:00", "equity": 1000 },
+      { "time": "09:10", "equity": 1004 },
+      { "time": "09:20", "equity": 1008 },
+      { "time": "09:30", "equity": 1011 },
+      { "time": "09:40", "equity": 1014 },
+      { "time": "09:50", "equity": 1018.42 }
+    ]
+  },
+
+  {
+    "timestamp": 1715520120,
+
+    "snapshot": {
+      "pid": 8412,
+      "uptime": 542,
+      "last_heartbeat": 1715520120,
+      "trading_enabled": true,
+
+      "price": {
+        "symbol": "BTCUSDT",
+        "price": 68192.88
+      },
+
+      "balance": 1018.42,
+      "equity": 1001.31,
+      "initial_balance": 1000.00,
+
+      "open_exposure": 0.00,
+      "max_exposure": 1.0,
+
+      "regime": "RANGE",
+
+      "strategy_flags": {
+        "sweep": false,
+        "displacement": false,
+        "chop": true,
+        "volatility_ok": false
+      },
+
+      "last_signal": {
+        "side": null,
+        "tier": null,
+        "adx": 14.2,
+        "volatility": 0.19,
+        "regime": "RANGE"
+      },
+
+      "risk": {
+        "enabled": true,
+        "drawdown": 0.031,
+        "loss_streak": 2
+      },
+
+      "execution": {
+        "r": 0,
+        "contracts": 0,
+        "pyramids": 0
+      },
+
+      "cooldown_remaining": 240,
+
+      "performance": {
+        "A+": {
+          "trades": 12,
+          "wins": 9,
+          "pnl": 214.42
+        },
+
+        "A": {
+          "trades": 19,
+          "wins": 11,
+          "pnl": 108.91
+        },
+
+        "B": {
+          "trades": 10,
+          "wins": 4,
+          "pnl": -42.02
+        }
+      },
+
+      "open_trade": {
+        "active": false
+      }
+    },
+
+    "commentary": [
+      {
+        "type": "warning",
+        "msg": "🟡 Standing down due to poor volatility conditions."
+      },
+
+      {
+        "type": "loss",
+        "msg": "🔴 Stop loss hit. Risk controls protected capital."
+      }
+    ],
+
+    "decisions": [
+      {
+        "timeframe": "5m",
+
+        "nodes": [
+          {
+            "label": "Regime",
+            "value": "RANGE"
+          },
+
+          {
+            "label": "ADX",
+            "value": 14.2
+          },
+
+          {
+            "label": "Sweep",
+            "value": "NO"
+          },
+
+          {
+            "label": "Displacement",
+            "value": "NO"
+          },
+
+          {
+            "label": "Readiness",
+            "value": "LOW"
+          }
+        ],
+
+        "result": "NO TRADE"
+      }
+    ],
+
+    "equity": [
+      { "time": "10:00", "equity": 1018.42 },
+      { "time": "10:10", "equity": 1014.22 },
+      { "time": "10:20", "equity": 1009.42 },
+      { "time": "10:30", "equity": 1005.88 },
+      { "time": "10:40", "equity": 1001.31 }
+    ]
+  }
+]

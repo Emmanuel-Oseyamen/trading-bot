@@ -1,0 +1,276 @@
+/* =========================================================
+   RESPONSIVE LAYOUT SYSTEM
+   CLEANED + FIXED
+========================================================= */
+
+/* =========================================================
+   ULTRA WIDE
+========================================================= */
+
+@media (min-width: 1800px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .dashboard-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            420px;
+
+        gap: 24px;
+    }
+
+    .hero-card {
+        min-height: 500px;
+    }
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (max-width: 1600px) {
+
+    .dashboard-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            380px;
+    }
+
+    .chart-card {
+        min-height: 340px;
+    }
+}
+
+/* =========================================================
+   LAPTOP
+========================================================= */
+
+@media (max-width: 1280px) {
+
+    .dashboard-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            340px;
+
+        gap: 18px;
+    }
+
+    .topbar-stats {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .chart-card {
+        min-height: 300px;
+    }
+
+    .kpi-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    body {
+        padding: 0;
+    }
+
+    .dashboard-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .grid-primary,
+    .grid-execution {
+
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 18px;
+    }
+
+    .topbar-right {
+
+        width: 100%;
+    }
+
+    .topbar-stats {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .chart-card {
+        min-height: 280px;
+    }
+
+    table {
+        min-width: 600px;
+    }
+}
+
+/* =========================================================
+   MOBILE LARGE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .topbar {
+        padding: 16px;
+    }
+
+    .topbar-stats {
+
+        grid-template-columns: 1fr;
+    }
+
+    .brand-title {
+        font-size: 18px;
+    }
+
+    .card,
+    .dashboard-card {
+
+        padding: 14px;
+
+        border-radius: 18px;
+    }
+
+    .card-title {
+        font-size: 14px;
+    }
+
+    .kpi-value {
+        font-size: 22px;
+    }
+
+    .hero-card,
+    .execution-card,
+    .intelligence-card,
+    .compact-card {
+
+        min-height: auto;
+    }
+
+    .chart-card {
+        min-height: 240px;
+    }
+
+    .logs-content {
+        max-height: 280px;
+    }
+}
+
+/* =========================================================
+   MOBILE SMALL
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 10px;
+    }
+
+    .topbar {
+        padding: 14px;
+    }
+
+    .card,
+    .dashboard-card {
+
+        padding: 12px;
+    }
+
+    .brand-title {
+        font-size: 16px;
+    }
+
+    .kpi-value {
+        font-size: 20px;
+    }
+
+    .kpi-label {
+        font-size: 10px;
+    }
+
+    .topbar-stat-value {
+        font-size: 13px;
+    }
+
+    .chart-card {
+        min-height: 220px;
+    }
+
+    .badge {
+        font-size: 10px;
+    }
+
+    table th,
+    table td {
+
+        font-size: 12px;
+
+        padding: 8px;
+    }
+}
+
+/* =========================================================
+   HEIGHT CONSTRAINED
+========================================================= */
+
+@media (max-height: 700px) {
+
+    .chart-card {
+        min-height: 240px;
+    }
+
+    .logs-content {
+        max-height: 220px;
+    }
+}
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .card:hover,
+    .dashboard-card:hover {
+
+        transform: none;
+    }
+
+    button,
+    .btn {
+
+        min-height: 44px;
+    }
+}
